@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhawana Awasthi – Musician & Hindi Poet</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Global Styles */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Devanagari','Roboto', sans-serif; scroll-behavior: smooth;}
+body { background: var(--bg); color: var(--text); transition: all 0.5s; }
+a { text-decoration: none; color: inherit; }
+.container { max-width: 1100px; margin: auto; padding: 20px; }
+
+/* Theme Variables */
+:root { --bg: #f9f9f9; --text: #222; --accent: #ff5722; --card-bg: #fff; --card-text: #333; }
+body.dark { --bg: #1f1f1f; --text: #f0f0f0; --accent: #ff5722; --card-bg: #2c2c2c; --card-text: #f0f0f0; }
+
+/* Navbar */
+nav { position: fixed; width: 100%; top: 0; background: rgba(255,255,255,0.95); box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; transition: background 0.5s; }
+body.dark nav { background: rgba(30,30,30,0.95);}
+nav ul { display: flex; justify-content: center; gap: 30px; list-style: none; padding: 15px 0; }
+nav ul li a { font-weight: 700; color: var(--text); transition: color 0.3s; }
+nav ul li a:hover { color: var(--accent); }
+#theme-toggle { position: absolute; right: 20px; top: 15px; padding: 5px 10px; background: var(--accent); color: white; border: none; border-radius: 5px; cursor: pointer; }
+
+/* Hero Section */
+.hero { height: 100vh; background: linear-gradient(135deg,#ff9a9e,#fad0c4); display: flex; align-items: center; justify-content: center; text-align: center; flex-direction: column; color: white; position: relative; overflow: hidden;}
+.hero h1 { font-size: 3rem; margin-bottom: 10px; animation: fadeInDown 1s ease forwards;}
+.hero p { font-size: 1.5rem; animation: fadeInUp 1s ease forwards; }
+.hero::before { content: ""; position: absolute; top:0; left:0; width:100%; height:100%; background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 1%) repeat; background-size: 50px 50px; animation: moveBG 30s linear infinite; z-index:0;}
+.hero *{position: relative; z-index:1;}
+
+@keyframes moveBG{0%{background-position:0 0;}100%{background-position:500px 500px;} }
+@keyframes fadeInDown{from{opacity:0; transform: translateY(-20px);}to{opacity:1; transform:translateY(0);} }
+@keyframes fadeInUp{from{opacity:0; transform: translateY(20px);}to{opacity:1; transform:translateY(0);} }
+
+/* Sections */
+section { padding: 100px 20px; }
+h2 { text-align: center; margin-bottom: 40px; font-size: 2rem; color: var(--text); }
+section.fade-in { opacity:0; transform: translateY(50px); transition: all 1s ease; }
+section.fade-in.visible{opacity:1; transform: translateY(0);}
+
+/* About */
+#about { text-align: center; }
+#about img { max-width: 200px; border-radius: 50%; margin-bottom: 20px; }
+#about p { max-width: 800px; margin: auto; font-size: 1.1rem; line-height: 1.6; }
+
+/* Hero Carousel - UPDATED */
+.carousel-container {
+    width: 80%;
+    max-width: 800px;
+    height: 300px; /* fixed height for carousel */
+    margin: 30px auto 0 auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    position: relative;
+    background: #000; /* optional black background */
+}
+.carousel-slide {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+}
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* ensures full image fits */
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: #000; /* black fill around image */
+}
+@media(max-width:768px){
+    .carousel-container, .carousel-slide img { height: 200px; }
+}
+
+/* Books Section */
+#books .books-gallery { display: flex; overflow: hidden; gap: 20px; scroll-behavior: smooth; max-width: 900px; margin: 0 auto; position: relative; }
+.book-card { flex: 0 0 200px; height: 300px; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.1); transition: transform 0.3s; cursor: pointer; position: relative; }
+.book-card img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; }
+.book-overlay { position: absolute; bottom: 0; left: 0; width: 100%; height: 0; background: rgba(0,0,0,0.75); color: #fff; overflow: hidden; padding: 15px; text-align: center; transition: height 0.3s ease; }
+.book-card:hover { transform: translateY(-5px); }
+.book-card:hover .book-overlay { height: 100%; }
+.book-overlay h3 { margin-bottom: 10px; font-size: 1.2rem; }
+.book-overlay p { font-size: 0.9rem; line-height: 1.3; }
+
+/* Awards Carousel */
+.awards-carousel-container { width: 100%; max-width: 900px; margin: 0 auto; overflow: hidden; position: relative; padding: 20px 0; }
+.awards-carousel-slide { display: flex; gap: 20px; transition: transform 0.5s ease-in-out; }
+.award-card { flex: 0 0 250px; height: 200px; background: var(--card-bg); color: var(--card-text); border-radius: 10px; padding: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); text-align: center; overflow: hidden; display: flex; flex-direction: column; justify-content: center; transition: transform 0.3s; }
+.award-card img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+.award-card:hover { transform: translateY(-5px); }
+@media(max-width:768px){ .award-card { flex: 0 0 200px; height: 150px; } .award-card img { height: 100px; } }
+
+/* Timeline */
+#events .timeline { position: relative; max-width: 900px; margin: auto; }
+#events .timeline::after { content: ''; position: absolute; width: 6px; background: var(--accent); top: 0; bottom: 0; left: 50%; transform: translateX(-50%); }
+.timeline-event { padding: 20px 40px; position: relative; width: 50%; }
+.timeline-event.left { left: 0; }
+.timeline-event.right { left: 50%; }
+.timeline-event::after { content: ''; position: absolute; width: 20px; height: 20px; background: var(--accent); border-radius: 50%; top: 20px; right: -10px; }
+.timeline-event.right::after { left: -10px; }
+.timeline-event .content { background: var(--card-bg); color: var(--card-text); padding: 20px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); transition: transform 0.3s; }
+.timeline-event:hover .content{transform: scale(1.03);}
+@media(max-width:768px){ .timeline-event { width: 100%; padding-left: 70px; padding-right: 25px; margin-bottom: 30px; } .timeline-event.left, .timeline-event.right { left:0;} .timeline-event::after{left:30px;} }
+
+/* Poetry Gallery */
+#poetry .poem-gallery { display: flex; overflow-x: auto; gap: 20px; scroll-behavior: smooth; padding-bottom: 10px; }
+#poetry .poem { min-width: 250px; background: var(--card-bg); color: var(--card-text); border-radius: 10px; padding: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); flex-shrink: 0; transition: transform 0.3s;}
+#poetry .poem:hover{transform: translateY(-5px);}
+
+/* Music */
+#music .music-gallery { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+.music-card { background: var(--card-bg); color: var(--card-text); border-radius: 10px; padding: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); width: 250px; text-align: center; transition: transform 0.3s; }
+.music-card:hover { transform: translateY(-5px); }
+.music-card h4 { margin-bottom: 10px; }
+
+/* Contact */
+#contact { text-align: center; }
+#contact a { display: inline-block; margin: 10px; padding: 10px 20px; background: var(--accent); color: white; border-radius: 5px; transition: background 0.3s; }
+#contact a:hover { background: #ff784e; }
+
+/* Footer */
+footer { text-align: center; padding: 20px; background: #222; color: white; }
+
+/* Scrollbar styling for galleries */
+.poem-gallery::-webkit-scrollbar, .music-gallery::-webkit-scrollbar { height: 8px; }
+.poem-gallery::-webkit-scrollbar-thumb, .music-gallery::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#poetry">Poetry</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="theme-toggle">Dark Mode</button>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Bhawana Awasthi</h1>
+    <p>Musician & Hindi Poet</p>
+
+    <!-- Hero Carousel -->
+    <div class="carousel-container">
+        <div class="carousel-slide">
+            <img src="image-1600x800 (1).jpg" alt="Photo 1">
+            <img src="image-1600x800 (2).jpg" alt="Photo 2">
+            <img src="image-1600x800.jpg" alt="Photo 3">
+        </div>
+    </div>
+</section>
+
+<!-- About Me -->
+<section id="about" class="container fade-in">
+    <img src="profile.jpg" alt="Your Photo">
+    <h2>About Me</h2>
+    <p>Hello! I am Bhawana Awasthi, a passionate musician and Hindi poet. I have written my book <strong>Mere Ehsaas</strong> and performed in several esteemed events across India. My poetry reflects emotions, culture, and life’s subtle experiences.</p>
+</section>
+
+<!-- Books Section -->
+<section id="books" class="container fade-in">
+    <h2>My Books</h2>
+    <div class="books-gallery">
+        <div class="book-card">
+            <img src="Book1.jpg" alt="Kuch Bateein Dil Ki">
+            <div class="book-overlay">
+                <h3>Kuch Bateein Dil Ki</h3>
+                <p>Reflects deep emotions and personal experiences.<br>🏆 Winner of XYZ Literary Award 2023.</p>
+            </div>
+        </div>
+        <div class="book-card">
+            <img src="Book2.jpg" alt="Mere Ehsaas">
+            <div class="book-overlay">
+                <h3>Mere Ehsaas</h3>
+                <p>A collection of poetry and music notes interwoven beautifully.<br>🏆 Winner of ABC Poetry Award 2022.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Awards & Achievements Carousel -->
+<section id="awards" class="container fade-in">
+    <h2>Awards & Achievements</h2>
+    <div class="awards-carousel-container">
+        <div class="awards-carousel-slide">
+            <div class="award-card">
+                <img src="award1.jpg" alt="Award 1">
+                <h3>Best Poet Award</h3>
+                <p>XYZ Literary Festival, 2023</p>
+            </div>
+            <div class="award-card">
+                <img src="award2.jpg" alt="Award 2">
+                <h3>Music Excellence</h3>
+                <p>ABC Music Academy, 2022</p>
+            </div>
+            <div class="award-card">
+                <img src="award3.jpg" alt="Award 3">
+                <h3>Poetry Recognition</h3>
+                <p>LMN Literary Fest, 2021</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Events Timeline -->
+<section id="events" class="container fade-in">
+    <h2>Functions & Events</h2>
+    <div class="timeline">
+        <div class="timeline-event left">
+            <div class="content">
+                <h3>Literary Evening</h3>
+                <p>Delhi, 2023</p>
+            </div>
+        </div>
+        <div class="timeline-event right">
+            <div class="content">
+                <h3>Music Concert</h3>
+                <p>Mumbai, 2022</p>
+            </div>
+        </div>
+        <div class="timeline-event left">
+            <div class="content">
+                <h3>Poetry Recital</h3>
+                <p>Bangalore, 2021</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Poetry Gallery -->
+<section id="poetry" class="container fade-in">
+    <h2>Poetry</h2>
+    <div class="poem-gallery">
+        <div class="poem">
+            <p>“दिल की गहराई से निकलती है ये आवाज़,<br>मेरे एहसासों की कहानी, मेरी आज़ादी की राह।”</p>
+        </div>
+        <div class="poem">
+            <p>“सपनों की बुनाई में खो जाता हूँ मैं,<br>शब्दों की दुनिया में जी उठता हूँ मैं।”</p>
+        </div>
+        <div class="poem">
+            <p>“हर दर्द में छुपा है एक संगीत,<br>हर लम्हा मेरे दिल का गीत।”</p>
+        </div>
+    </div>
+</section>
+
+<!-- Music Playlist -->
+<section id="music" class="container fade-in">
+    <h2>Music</h2>
+    <div class="music-gallery">
+        <div class="music-card">
+            <h4>Song 1</h4>
+            <audio controls>
+                <source src="song1.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+        <div class="music-card">
+            <h4>Song 2</h4>
+            <audio controls>
+                <source src="song2.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+        <div class="music-card">
+            <h4>Song 3</h4>
+            <audio controls>
+                <source src="song3.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="container fade-in">
+    <h2>Contact Me</h2>
+    <a href="mailto:your-email@example.com">Email Me</a>
+    <a href="https://instagram.com/yourprofile" target="_blank">Instagram</a>
+    <a href="https://youtube.com/yourchannel" target="_blank">YouTube</a>
+    <a href="https://spotify.com/yourprofile" target="_blank">Spotify</a>
+</section>
+
+<footer>
+    &copy; 2025 Bhawana Awasthi – All Rights Reserved
+</footer>
+
+<script>
+// Dark/Light Theme Toggle
+const toggle = document.getElementById('theme-toggle');
+toggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    toggle.textContent = document.body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+});
+
+// Scroll fade-in animations
+const faders = document.querySelectorAll('.fade-in');
+const options = { threshold: 0.2 };
+const observer = new IntersectionObserver((entries, observer)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+}, options);
+faders.forEach(fader=>observer.observe(fader));
+
+// Hero Carousel Auto Slide
+const carouselSlide = document.querySelector('.carousel-slide');
+const carouselImages = document.querySelectorAll('.carousel-slide img');
+let carouselIndex = 0;
+function nextCarousel() {
+    carouselIndex++;
+    if(carouselIndex >= carouselImages.length) carouselIndex = 0;
+    carouselSlide.style.transform = `translateX(-${carouselIndex * 100}%)`;
+}
+setInterval(nextCarousel, 3000);
+
+// Awards Carousel Auto Slide
+const awardsSlide = document.querySelector('.awards-carousel-slide');
+const awardCards = document.querySelectorAll('.awards-carousel-slide .award-card');
+let awardIndex = 0;
+const awardCardWidth = awardCards[0].offsetWidth + 20;
+function nextAwardSlide() {
+    awardIndex++;
+    if(awardIndex > awardCards.length - 3) awardIndex = 0;
+    awardsSlide.style.transform = `translateX(-${awardIndex * awardCardWidth}px)`;
+}
+setInterval(nextAwardSlide, 3000);
+
+// Books Carousel Auto Slide
+const booksSlide = document.querySelector('#books .books-gallery');
+const bookCards = document.querySelectorAll('#books .book-card');
+let bookIndex = 0;
+const bookCardWidth = bookCards[0].offsetWidth + 20;
+function nextBookSlide() {
+    bookIndex++;
+    if(bookIndex > bookCards.length - 3) bookIndex = 0;
+    booksSlide.style.transform = `translateX(-${bookIndex * bookCardWidth}px)`;
+}
+setInterval(nextBookSlide, 4000);
+</script>
+</body>
+</html>
